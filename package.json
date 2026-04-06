@@ -1,0 +1,14 @@
+{
+  "name": "datavault-search",
+  "version": "1.0.0",
+  "description": "Search database for Discord and FiveM info",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "express": "^4.18.2",
+    "cors": "^2.8.5",
+    "csv-parser": "^3.0.0"
+  }
+}

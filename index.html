@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DataVault</title>
+<link rel="stylesheet" href="style.css">
+<script src="script.js" defer></script>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Mono:wght@300;400;500&display=swap" rel="stylesheet">
+
+</head>
+<body>
+
+<div id="loader" class="loader">
+  <div class="loader-card">
+    <div class="loader-title">Chargement en cours...</div>
+    <div class="loader-sub">Patientez pendant que les bases sont préparées.</div>
+    <div class="loader-bar"><div class="loader-bar-fill" id="loader-bar-fill"></div></div>
+    <button id="start-loader-btn" class="loader-btn">Démarrer le chargement</button>
+    <div id="music-status" class="music-status">Go</div>
+  </div>
+</div>
+
+<div class="wrapper">
+  <header>
+    <div class="logo-badge">
+      <span class="logo-dot"></span>
+      DataVault Search
+    </div>
+    <h1>Recherche<br>de Bases de Données</h1>
+    <p class="subtitle">// FiveM · Minecraft · Global</p>
+  </header>
+
+  <div class="sections">
+
+    <!-- DISCORD -->
+    <div class="card card-discord">
+      <div class="card-header">
+        <div class="card-icon">💬</div>
+        <div>
+          <div class="card-title">Discord Database</div>
+          <div class="card-desc">id</div>
+        </div>
+      </div>
+      <div class="search-row">
+        <input class="search-input" id="discord-input" type="text" placeholder="Discord ID">
+        <button class="search-btn" onclick="doSearch('discord')">Chercher</button>
+      </div>
+
+      <div class="results" id="discord-results">
+        <div class="results-header" id="discord-count">— résultats</div>
+        <div id="discord-list"></div>
+      </div>
+    </div>
+
+    <!-- FIVEM -->
+    <div class="card card-fivem">
+      <div class="card-header">
+        <div class="card-icon">🎮</div>
+        <div>
+          <div class="card-title">FiveM Database</div>
+          <div class="card-desc">ip</div>
+        </div>
+      </div>
+      <div class="search-row">
+        <input class="search-input" id="fivem-input" type="text" placeholder="Licence, Steam or ID">
+        <button class="search-btn" onclick="doSearch('fivem')">Chercher</button>
+      </div>
+
+      <div class="results" id="fivem-results">
+        <div class="results-header" id="fivem-count">— résultats</div>
+        <div id="fivem-list"></div>
+      </div>
+    </div>
+
+    <!-- MINECRAFT -->
+    <div class="card card-mc">
+      <div class="card-header">
+        <div class="card-icon">⛏️</div>
+        <div>
+          <div class="card-title">Minecraft Database</div>
+          <div class="card-desc">ip</div>
+        </div>
+      </div>
+      <div class="search-row">
+        <input class="search-input" id="mc-input" type="text" placeholder="Steam or ID">
+        <button class="search-btn" onclick="doSearch('mc')">Chercher</button>
+      </div>
+      <div class="results" id="mc-results">
+        <div class="results-header" id="mc-count">— résultats</div>
+        <div id="mc-list"></div>
+      </div>
+    </div>
+
+    <!-- Phone -->
+    <div class="card card-phone">
+      <div class="card-header">
+        <div class="card-icon">📞</div>
+        <div>
+          <div class="card-title">Phone</div>
+          <div class="card-desc">validation</div>
+        </div>
+      </div>
+      <div class="search-row">
+        <input class="search-input" id="phone-input" type="text" placeholder="Rechercher n'importe quoi...">
+        <button class="search-btn" onclick="doSearch('phone')">Chercher</button>
+      </div>
+      <div class="results" id="phone-results">
+        <div class="results-header" id="phone-count">— résultats</div>
+        <div id="phone-list"></div>
+      </div>
+    </div>
+
+        <!-- Adresse -->
+    <div class="card card-adresse">
+      <div class="card-header">
+        <div class="card-icon">📧</div>
+        <div>
+          <div class="card-title">Adresse</div>
+          <div class="card-desc">en cours</div>
+        </div>
+      </div>
+      <div class="search-row">
+        <input class="search-input" id="adresse-input" type="text" placeholder="Rechercher n'importe quoi...">
+        <button class="search-btn" onclick="doSearch('adresse')">Chercher</button>
+      </div>
+      <div class="results" id="adresse-results">
+        <div class="results-header" id="adresse-count">— résultats</div>
+        <div id="adresse-list"></div>
+      </div>
+    </div>
+
+    <!-- Email -->
+    <div class="card card-email">
+      <div class="card-header">
+        <div class="card-icon">@</div>
+        <div>
+          <div class="card-title">Email</div>
+          <div class="card-desc">en cours</div>
+        </div>
+      </div>
+      <div class="search-row">
+        <input class="search-input" id="email-input" type="text" placeholder="Rechercher n'importe quoi...">
+        <button class="search-btn" onclick="doSearch('email')">Chercher</button>
+      </div>
+      <div class="results" id="email-results">
+        <div class="results-header" id="email-count">— résultats</div>
+        <div id="email-list"></div>
+      </div>
+    </div>
+
+    <!-- VIRUSTOTAL -->
+    <div class="card card-virustotal">
+      <div class="card-header">
+        <div class="card-icon">🛡️</div>
+        <div>
+          <div class="card-title">VirusTotal Scan</div>
+          <div class="card-desc">url or hash</div>
+        </div>
+      </div>
+      <div class="search-row">
+        <input class="search-input" id="virustotal-input" type="text" placeholder="URL or Hash">
+        <button class="search-btn" onclick="doSearch('virustotal')">Scanner</button>
+      </div>
+      <div class="results" id="virustotal-results">
+        <div class="results-header" id="virustotal-count">— résultats</div>
+        <div id="virustotal-list"></div>
+      </div>
+    </div>
+
+    <!-- Reseau Social -->
+    <div class="card card-social">
+      <div class="card-header">
+        <div class="card-icon">🎨</div>
+        <div>
+          <div class="card-title">Reseau Social</div>
+          <div class="card-desc">en cours</div>
+        </div>
+      </div>
+      <div class="search-row">
+        <input class="search-input" id="social-input" type="text" placeholder="Rechercher n'importe quoi...">
+        <button class="search-btn" onclick="doSearch('social')">Chercher</button>
+      </div>
+      <div class="results" id="social-results">
+        <div class="results-header" id="social-count">— résultats</div>
+        <div id="social-list"></div>
+      </div>
+    </div>
+
+  </div>
+
+  <footer>
+    DataVault &nbsp;·&nbsp; v1.0 &nbsp;·&nbsp; Made with precision
+  </footer>
+</div>
+
+</body>
+</html>
